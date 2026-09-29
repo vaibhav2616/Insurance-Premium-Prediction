@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisGuard | AI Insurance Premium Underwriting Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: rgba(18, 24, 38, 0.75);
+      --bg-card-hover: rgba(26, 34, 52, 0.85);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(99, 102, 241, 0.6);
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --primary-glow: rgba(99, 102, 241, 0.35);
+      --success: #10b981;
+      --success-glow: rgba(16, 185, 129, 0.3);
+      --warning: #f59e0b;
+      --warning-glow: rgba(245, 158, 11, 0.3);
+      --danger: #ef4444;
+      --danger-glow: rgba(239, 68, 68, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.05) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* Animated background aura grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatAura 20s infinite alternate ease-in-out;
+    }
+
+    .glow-1 {
+      top: -100px;
+      left: -100px;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    }
+
+    .glow-2 {
+      bottom: -150px;
+      right: -100px;
+      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+      animation-delay: -10s;
+    }
+
+    @keyframes floatAura {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, 40px) scale(1.1); }
+      100% { transform: translate(-30px, 80px) scale(0.95); }
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 28px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: slideDown 0.6s var(--transition-smooth);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 15px var(--primary-glow);
+      animation: pulseBrand 3s infinite ease-in-out;
+    }
+
+    @keyframes pulseBrand {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 15px var(--primary-glow); }
+      50% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5); }
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 30px;
+      font-size: 13px;
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--success);
+      animation: blink 2s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .header-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Preset Personas Bar */
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .preset-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .preset-btn {
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-btn:hover {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Main Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .badge-val {
+      color: var(--primary-light);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(10, 15, 26, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition-fast);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 10px var(--primary-glow);
+      cursor: pointer;
+      transition: transform var(--transition-fast);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Toggle Switch */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(10, 15, 26, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .toggle-container:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .toggle-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .toggle-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 34px;
+      transition: var(--transition-smooth);
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: var(--transition-smooth);
+    }
+
+    input:checked + .slider {
+      background-color: var(--danger);
+      box-shadow: 0 0 15px var(--danger-glow);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Real-Time Live Feature Preview Pill Grid */
+    .computed-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+      padding: 16px;
+      background: rgba(10, 15, 26, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .metric-pill {
+      text-align: center;
+    }
+
+    .metric-pill-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .metric-pill-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-low { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .tag-med { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .tag-high { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    /* Action Button */
+    .btn-predict {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      border: none;
+      border-radius: var(--radius-md);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 24px var(--primary-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-predict:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    }
+
+    .btn-predict:active {
+      transform: translateY(0);
+    }
+
+    /* Result Panel */
+    .result-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .prediction-hero-card {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: var(--transition-smooth);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .hero-low {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.2) 0%, rgba(15, 23, 42, 0.8) 70%);
+      box-shadow: 0 10px 40px rgba(16, 185, 129, 0.2);
+    }
+
+    .hero-medium {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.2) 0%, rgba(15, 23, 42, 0.8) 70%);
+      box-shadow: 0 10px 40px rgba(245, 158, 11, 0.2);
+    }
+
+    .hero-high {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: radial-gradient(circle at 50% 30%, rgba(239, 68, 68, 0.2) 0%, rgba(15, 23, 42, 0.8) 70%);
+      box-shadow: 0 10px 40px rgba(239, 68, 68, 0.2);
+    }
+
+    .tier-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .tier-value {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      animation: popIn 0.5s var(--transition-smooth);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .hero-low .tier-value { color: #34d399; }
+    .hero-medium .tier-value { color: #fbbf24; }
+    .hero-high .tier-value { color: #f87171; }
+
+    .confidence-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Probability Bars */
+    .prob-bar-container {
+      margin-top: 10px;
+    }
+
+    .prob-item {
+      margin-bottom: 14px;
+    }
+
+    .prob-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .prob-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prob-fill {
+      height: 100%;
+      border-radius: 20px;
+      transition: width 0.8s var(--transition-smooth);
+      width: 0%;
+    }
+
+    .fill-high { background: linear-gradient(90deg, #f87171, #ef4444); }
+    .fill-med { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .fill-low { background: linear-gradient(90deg, #34d399, #10b981); }
+
+    /* Explainability & Recommendations */
+    .factors-box {
+      background: rgba(10, 15, 26, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .factors-box h4 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .factors-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .factors-list li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .factors-list li::before {
+      content: "•";
+      color: var(--primary-light);
+      font-weight: bold;
+    }
+
+    /* What-If Simulator Panel */
+    .simulator-box {
+      background: rgba(99, 102, 241, 0.06);
+      border: 1px dashed rgba(99, 102, 241, 0.3);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .simulator-box h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .simulator-box p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 14px 20px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition-smooth);
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1>AegisGuard Premium AI</h1>
+          <p>Actuarial Machine Learning Underwriting Engine • v1.7.2</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <div class="status-badge" id="api-status">
+          <span class="status-dot"></span>
+          <span>API Connected</span>
+        </div>
+        <a href="/docs" target="_blank" class="btn-secondary">📘 OpenAPI Docs</a>
+        <a href="/metrics" target="_blank" class="btn-secondary">📊 Metrics</a>
+      </div>
+    </header>
+
+    <!-- Persona Presets -->
+    <div class="presets-bar">
+      <span class="preset-label">⚡ Fast Presets:</span>
+      <button class="preset-btn" onclick="applyPreset('young_healthy')">🏃 Young Healthy Techie</button>
+      <button class="preset-btn" onclick="applyPreset('senior_smoker')">🚬 Senior Smoker</button>
+      <button class="preset-btn" onclick="applyPreset('family_business')">🏢 Mid-Career Business Owner</button>
+      <button class="preset-btn" onclick="applyPreset('budget_freelancer')">💻 Freelance Designer</button>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <!-- Input Panel -->
+      <div class="card">
+        <div class="card-title">
+          <span>📋</span> Applicant Demographic & Health Metrics
+        </div>
+
+        <form id="prediction-form" onsubmit="event.preventDefault(); triggerPrediction();">
+          <!-- Age & Income -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age (Years) <span class="badge-val" id="val-age">30 yrs</span></label>
+              <input type="range" id="age" min="18" max="95" value="30" oninput="updateLiveCalculations()">
+            </div>
+            <div class="form-group">
+              <label>Annual Salary (LPA) <span class="badge-val" id="val-income">12.0 LPA</span></label>
+              <input type="range" id="income_lpa" min="1" max="100" step="0.5" value="12" oninput="updateLiveCalculations()">
+            </div>
+          </div>
+
+          <!-- Height & Weight -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Weight (kg) <span class="badge-val" id="val-weight">68 kg</span></label>
+              <input type="range" id="weight" min="35" max="150" step="0.5" value="68" oninput="updateLiveCalculations()">
+            </div>
+            <div class="form-group">
+              <label>Height (meters) <span class="badge-val" id="val-height">1.75 m</span></label>
+              <input type="range" id="height" min="1.2" max="2.2" step="0.01" value="1.75" oninput="updateLiveCalculations()">
+            </div>
+          </div>
+
+          <!-- Smoker Toggle -->
+          <div class="form-group">
+            <div class="toggle-container" onclick="toggleSmoker()">
+              <div class="toggle-info">
+                <h4>Tobacco / Smoking Usage</h4>
+                <p>Applicant actively smokes cigarettes, cigars, or uses tobacco products</p>
+              </div>
+              <label class="switch" onclick="event.stopPropagation()">
+                <input type="checkbox" id="smoker" onchange="updateLiveCalculations()">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- City & Occupation -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>City of Residence</label>
+              <input type="text" id="city" value="Mumbai" placeholder="e.g. Mumbai, Bengaluru, Jaipur..." oninput="updateLiveCalculations()">
+            </div>
+            <div class="form-group">
+              <label>Primary Occupation</label>
+              <select id="occupation" onchange="updateLiveCalculations()">
+                <option value="private_job" selected>Private Sector Employee</option>
+                <option value="government_job">Government Job</option>
+                <option value="business_owner">Business Owner / Entrepreneur</option>
+                <option value="freelancer">Independent Freelancer</option>
+                <option value="student">Student</option>
+                <option value="retired">Retired</option>
+                <option value="unemployed">Unemployed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Real-Time Computed Feature Preview Pills -->
+          <div class="computed-metrics-grid">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Computed BMI</div>
+              <div class="metric-pill-value" id="disp-bmi">22.20</div>
+              <span class="tag tag-low" id="tag-bmi">Normal</span>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-pill-label">Lifestyle Risk</div>
+              <div class="metric-pill-value" id="disp-lifestyle">Low</div>
+              <span class="tag tag-low" id="tag-lifestyle">Low Risk</span>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-pill-label">Age Bracket</div>
+              <div class="metric-pill-value" id="disp-agegroup">Adult</div>
+              <span class="tag tag-low" id="tag-age">25-44 yrs</span>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-pill-label">City Tier</div>
+              <div class="metric-pill-value" id="disp-citytier">Tier 1</div>
+              <span class="tag tag-low" id="tag-city">Metro</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-predict" id="btn-submit">
+            <span>⚡ Calculate Premium Underwriting Tier</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="result-panel">
+        <!-- Hero Prediction Card -->
+        <div class="card prediction-hero-card hero-low" id="hero-card">
+          <div class="tier-label">Predicted Premium Category</div>
+          <div class="tier-value" id="res-tier">Low</div>
+          <div class="confidence-meter">
+            <span>🎯 Confidence:</span>
+            <span id="res-confidence">84.2%</span>
+          </div>
+        </div>
+
+        <!-- Class Probability Distribution -->
+        <div class="card">
+          <div class="card-title">
+            <span>📊</span> Probability Breakdown
+          </div>
+          <div class="prob-bar-container">
+            <div class="prob-item">
+              <div class="prob-header">
+                <span>Low Premium (Preferred)</span>
+                <span id="prob-val-low">84.2%</span>
+              </div>
+              <div class="prob-track">
+                <div class="prob-fill fill-low" id="bar-low" style="width: 84.2%;"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-header">
+                <span>Medium Premium (Standard)</span>
+                <span id="prob-val-med">11.7%</span>
+              </div>
+              <div class="prob-track">
+                <div class="prob-fill fill-med" id="bar-med" style="width: 11.7%;"></div>
+              </div>
+            </div>
+
+            <div class="prob-item">
+              <div class="prob-header">
+                <span>High Premium (Substandard/Loaded)</span>
+                <span id="prob-val-high">4.1%</span>
+              </div>
+              <div class="prob-track">
+                <div class="prob-fill fill-high" id="bar-high" style="width: 4.1%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- What-If Quick Simulator -->
+          <div class="simulator-box">
+            <h4>💡 "What-If" Underwriting Insight</h4>
+            <p id="simulator-text">Non-smoking profile with optimal BMI (22.2) qualifies applicant for Tier-1 preferred pricing benefits with maximum actuarial discount.</p>
+          </div>
+        </div>
+
+        <!-- Explainability Factors -->
+        <div class="card">
+          <div class="card-title">
+            <span>🩺</span> Actuarial Drivers & Recommendations
+          </div>
+          <div class="factors-box" style="margin-bottom: 12px;">
+            <h4 style="color: #34d399;">✅ Protective Underwriting Factors</h4>
+            <ul class="factors-list" id="positive-factors-list">
+              <li>Optimal BMI supports lower morbidity loading.</li>
+              <li>Non-smoker status grants significant baseline actuarial discount.</li>
+            </ul>
+          </div>
+
+          <div class="factors-box">
+            <h4 style="color: #a5b4fc;">💡 Health & Cost Optimization Tips</h4>
+            <ul class="factors-list" id="recommendations-list">
+              <li>Maintain existing cardio lifestyle and annual preventive checkups.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">✅ Assessment updated successfully</div>
+
+  <script>
+    const TIER_1_CITIES = ["mumbai", "delhi", "bangalore", "bengaluru", "chennai", "kolkata", "hyderabad", "pune", "new delhi"];
+    const TIER_2_CITIES = [
+      "jaipur", "chandigarh", "indore", "lucknow", "patna", "ranchi", "visakhapatnam", "coimbatore",
+      "bhopal", "nagpur", "vadodara", "surat", "rajkot", "jodhpur", "raipur", "amritsar", "varanasi",
+      "agra", "dehradun", "mysore", "mysuru", "jabalpur", "guwahati", "thiruvananthapuram", "ludhiana", "nashik",
+      "allahabad", "udaipur", "aurangabad", "noida", "gurgaon", "gurugram", "kochi", "cochin"
+    ];
+
+    const presets = {
+      young_healthy: { age: 24, weight: 64, height: 1.76, income_lpa: 14, smoker: false, city: "Bengaluru", occupation: "private_job" },
+      senior_smoker: { age: 67, weight: 88, height: 1.68, income_lpa: 6, smoker: true, city: "Jaipur", occupation: "retired" },
+      family_business: { age: 46, weight: 82, height: 1.74, income_lpa: 38, smoker: false, city: "Mumbai", occupation: "business_owner" },
+      budget_freelancer: { age: 29, weight: 60, height: 1.65, income_lpa: 8.5, smoker: false, city: "Pune", occupation: "freelancer" }
+    };
+
+    function applyPreset(name) {
+      const data = presets[name];
+      if (!data) return;
+      document.getElementById('age').value = data.age;
+      document.getElementById('weight').value = data.weight;
+      document.getElementById('height').value = data.height;
+      document.getElementById('income_lpa').value = data.income_lpa;
+      document.getElementById('smoker').checked = data.smoker;
+      document.getElementById('city').value = data.city;
+      document.getElementById('occupation').value = data.occupation;
+      updateLiveCalculations();
+      triggerPrediction();
+      showToast(`Loaded "${name.replace('_', ' ').toUpperCase()}" preset`);
+    }
+
+    function toggleSmoker() {
+      const chk = document.getElementById('smoker');
+      chk.checked = !chk.checked;
+      updateLiveCalculations();
+    }
+
+    function resolveCityTier(cityName) {
+      const lower = cityName.trim().toLowerCase();
+      if (TIER_1_CITIES.includes(lower)) return 1;
+      if (TIER_2_CITIES.includes(lower)) return 2;
+      return 3;
+    }
+
+    function updateLiveCalculations() {
+      const age = parseInt(document.getElementById('age').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+      const height = parseFloat(document.getElementById('height').value);
+      const income = parseFloat(document.getElementById('income_lpa').value);
+      const smoker = document.getElementById('smoker').checked;
+      const city = document.getElementById('city').value;
+
+      // Update badge labels
+      document.getElementById('val-age').textContent = `${age} yrs`;
+      document.getElementById('val-weight').textContent = `${weight.toFixed(1)} kg`;
+      document.getElementById('val-height').textContent = `${height.toFixed(2)} m`;
+      document.getElementById('val-income').textContent = `${income.toFixed(1)} LPA`;
+
+      // Calculate BMI
+      const bmi = weight / (height * height);
+      document.getElementById('disp-bmi').textContent = bmi.toFixed(2);
+      const tagBmi = document.getElementById('tag-bmi');
+      if (bmi < 18.5) {
+        tagBmi.textContent = 'Underweight';
+        tagBmi.className = 'tag tag-med';
+      } else if (bmi < 25) {
+        tagBmi.textContent = 'Normal';
+        tagBmi.className = 'tag tag-low';
+      } else if (bmi < 30) {
+        tagBmi.textContent = 'Overweight';
+        tagBmi.className = 'tag tag-med';
+      } else {
+        tagBmi.textContent = 'Obese';
+        tagBmi.className = 'tag tag-high';
+      }
+
+      // Lifestyle Risk
+      let lifestyle = 'Low';
+      let lifestyleTag = 'tag-low';
+      if (smoker && bmi > 30) {
+        lifestyle = 'High';
+        lifestyleTag = 'tag-high';
+      } else if (smoker || bmi > 27) {
+        lifestyle = 'Medium';
+        lifestyleTag = 'tag-med';
+      }
+      document.getElementById('disp-lifestyle').textContent = lifestyle;
+      const tagLife = document.getElementById('tag-lifestyle');
+      tagLife.textContent = `${lifestyle} Risk`;
+      tagLife.className = `tag ${lifestyleTag}`;
+
+      // Age Group
+      let ageGroup = 'Adult';
+      if (age < 25) ageGroup = 'Young';
+      else if (age < 45) ageGroup = 'Adult';
+      else if (age < 60) ageGroup = 'Middle Aged';
+      else ageGroup = 'Senior';
+      document.getElementById('disp-agegroup').textContent = ageGroup;
+
+      // City Tier
+      const tier = resolveCityTier(city);
+      document.getElementById('disp-citytier').textContent = `Tier ${tier}`;
+      const tagCity = document.getElementById('tag-city');
+      tagCity.textContent = tier === 1 ? 'Metro' : tier === 2 ? 'Major Urban' : 'Regional';
+    }
+
+    async function triggerPrediction() {
+      const btn = document.getElementById('btn-submit');
+      btn.innerHTML = '<span>⏳ Computing Actuarial Matrix...</span>';
+      btn.style.opacity = '0.7';
+
+      const payload = {
+        age: parseInt(document.getElementById('age').value),
+        weight: parseFloat(document.getElementById('weight').value),
+        height: parseFloat(document.getElementById('height').value),
+        income_lpa: parseFloat(document.getElementById('income_lpa').value),
+        smoker: document.getElementById('smoker').checked,
+        city: document.getElementById('city').value.trim() || 'Mumbai',
+        occupation: document.getElementById('occupation').value
+      };
+
+      try {
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        renderResult(data);
+        showToast('Assessment updated successfully');
+      } catch (err) {
+        console.error(err);
+        showToast('❌ Server error during prediction');
+      } finally {
+        btn.innerHTML = '<span>⚡ Calculate Premium Underwriting Tier</span>';
+        btn.style.opacity = '1';
+      }
+    }
+
+    function renderResult(data) {
+      const category = data.predicted_category || data.predicted_output || 'Medium';
+      const conf = (data.confidence * 100).toFixed(1);
+      const hero = document.getElementById('hero-card');
+
+      hero.className = `card prediction-hero-card hero-${category.toLowerCase()}`;
+      document.getElementById('res-tier').textContent = category;
+      document.getElementById('res-confidence').textContent = `${conf}%`;
+
+      // Probabilities
+      const probs = data.class_probabilities || {};
+      const pLow = ((probs['Low'] || 0) * 100).toFixed(1);
+      const pMed = ((probs['Medium'] || 0) * 100).toFixed(1);
+      const pHigh = ((probs['High'] || 0) * 100).toFixed(1);
+
+      document.getElementById('prob-val-low').textContent = `${pLow}%`;
+      document.getElementById('bar-low').style.width = `${pLow}%`;
+
+      document.getElementById('prob-val-med').textContent = `${pMed}%`;
+      document.getElementById('bar-med').style.width = `${pMed}%`;
+
+      document.getElementById('prob-val-high').textContent = `${pHigh}%`;
+      document.getElementById('bar-high').style.width = `${pHigh}%`;
+
+      // What-If text
+      const simText = document.getElementById('simulator-text');
+      const smoker = document.getElementById('smoker').checked;
+      if (category === 'High') {
+        simText.innerHTML = `⚠️ <strong>High Loading Alert:</strong> The model identified severe risk factors. If smoking is eliminated and BMI lowered to 24.5, projected category shifts to <strong>Medium or Low</strong>, reducing premium by an estimated <strong>35% to 50%</strong>.`;
+      } else if (category === 'Medium') {
+        simText.innerHTML = `ℹ️ <strong>Standard Underwriting Tier:</strong> Moderate risk profile. Keeping active BMI and preventive wellness can shift tier into <strong>Low (Preferred)</strong> tier.`;
+      } else {
+        simText.innerHTML = `🌟 <strong>Preferred Risk Tier:</strong> Optimal underwriting health score (${data.health_score || 85}/100) secures applicant maximum no-claim and preferred health insurance discount tiers.`;
+      }
+
+      // Positive factors
+      const posList = document.getElementById('positive-factors-list');
+      posList.innerHTML = '';
+      const pos = data.positive_factors && data.positive_factors.length ? data.positive_factors : ['Favorable baseline profile.'];
+      pos.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        posList.appendChild(li);
+      });
+
+      // Recommendations
+      const recList = document.getElementById('recommendations-list');
+      recList.innerHTML = '';
+      const rec = data.recommendations && data.recommendations.length ? data.recommendations : ['Maintain annual preventive health screenings.'];
+      rec.forEach(r => {
+        const li = document.createElement('li');
+        li.textContent = r;
+        recList.appendChild(li);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLiveCalculations();
+      triggerPrediction();
+    });
+  </script>
+</body>
+</html>
+

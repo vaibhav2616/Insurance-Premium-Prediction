@@ -1,0 +1,39 @@
+# Render Blueprint Specification for AegisGuard Insurance Premium Underwriting System
+# https://render.com/docs/blueprint-spec
+
+services:
+  # 1. FastAPI High-Performance Underwriting API (Includes integrated 60fps Web UI)
+  - type: web
+    name: aegisguard-api
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        value: "*"
+
+  # 2. Streamlit Actuarial Analytics & Simulation Dashboard
+  - type: web
+    name: aegisguard-dashboard
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: streamlit run frontend.py --server.port $PORT --server.address 0.0.0.0 --server.enableCORS false --server.enableXsrfProtection false --browser.gatherUsageStats false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: API_BASE_URL
+        fromService:
+          type: web
+          name: aegisguard-api
+          property: host
