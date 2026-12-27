@@ -6,6 +6,10 @@
 [![Pydantic V2](https://img.shields.io/badge/Pydantic-V2-E92063.svg?logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.7+-F7931E.svg?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://insurance-premium-prediction-sand.vercel.app)
+
+> 🚀 **Live Deployment**: [https://insurance-premium-prediction-sand.vercel.app](https://insurance-premium-prediction-sand.vercel.app)  
+> 🖥️ **Web UI**: [https://insurance-premium-prediction-sand.vercel.app/ui](https://insurance-premium-prediction-sand.vercel.app/ui) · 📖 **Swagger API Docs**: [https://insurance-premium-prediction-sand.vercel.app/docs](https://insurance-premium-prediction-sand.vercel.app/docs) · ❤️ **Health**: [https://insurance-premium-prediction-sand.vercel.app/health](https://insurance-premium-prediction-sand.vercel.app/health)
 
 A robust, enterprise-grade machine learning microservice and animated analytical platform for real-time insurance premium category underwriting (`Low`, `Medium`, `High`). Engineered with **High-Level Design (HLD)** and **Low-Level Design (LLD)** principles, strict type safety, dual-frontend interfaces, actuarial explainability, and vectorized batch inference.
 
