@@ -233,6 +233,47 @@ class TestAegisGuardSystem(unittest.TestCase):
         self.assertIn("prediction_distribution", m)
         self.assertGreaterEqual(m["successful_predictions"], 1)
 
+    def test_14_occupation_normalization(self):
+        """Verify robust normalization of occupation aliases and varying casing."""
+        u1 = UserInput(
+            age=29, weight=65.0, height=1.70, income_lpa=12.0, smoker=False, city="Pune", occupation="Salaried"
+        )
+        self.assertEqual(u1.occupation, "private_job")
+
+        u2 = UserInput(
+            age=35, weight=75.0, height=1.75, income_lpa=25.0, smoker=False, city="Mumbai", occupation="Business Owner"
+        )
+        self.assertEqual(u2.occupation, "business_owner")
+
+        u3 = UserInput(
+            age=40, weight=72.0, height=1.72, income_lpa=15.0, smoker=False, city="Delhi", occupation="Govt"
+        )
+        self.assertEqual(u3.occupation, "government_job")
+
+    def test_15_kochi_and_gurugram_city_tier(self):
+        """Verify Kochi and Gurugram resolve to Tier 2 major urban centers."""
+        t_kochi, name_kochi = get_city_tier("Cochin")
+        self.assertEqual(t_kochi, 2)
+        self.assertEqual(name_kochi, "Kochi")
+
+        t_gurugram, name_gurugram = get_city_tier("Gurgaon")
+        self.assertEqual(t_gurugram, 2)
+        self.assertEqual(name_gurugram, "Gurugram")
+
+    def test_16_defensive_feature_sanitization(self):
+        """Verify model handles unexpected or unknown category values without raising ValueError."""
+        anomalous_features = {
+            "bmi": "invalid_num",
+            "age_group": "UNKNOWN_GROUP",
+            "lifestyle_risk": "EXTREME",
+            "city_tier": "99",
+            "income_lpa": "N/A",
+            "occupation": "astronaut",
+        }
+        res = predict_output(anomalous_features)
+        self.assertIn(res["predicted_category"], ["Low", "Medium", "High"])
+        self.assertGreaterEqual(res["confidence"], 0.33)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -587,7 +587,16 @@ def main():
                     "occupation": occupation,
                 }
 
-                if LOCAL_ENGINE_AVAILABLE:
+                sim_res_cat = None
+                if api_status["online"]:
+                    try:
+                        s_r = requests.post(f"{api_url_input}/predict", json=sim_payload, timeout=2.0)
+                        if s_r.status_code == 200:
+                            sim_res_cat = s_r.json().get("predicted_category")
+                    except Exception:
+                        pass
+
+                if sim_res_cat is None and LOCAL_ENGINE_AVAILABLE:
                     sim_u = UserInput(**sim_payload)
                     sim_res = predict_output({
                         "bmi": sim_u.bmi,
@@ -597,11 +606,13 @@ def main():
                         "income_lpa": sim_u.income_lpa,
                         "occupation": sim_u.occupation,
                     })
-                    sim_cat = sim_res["predicted_category"]
-                    if sim_cat == pred_cat:
-                        st.info(f"Simulated outcome remains at **{sim_cat} Premium** (New BMI: {sim_new_bmi}).")
+                    sim_res_cat = sim_res["predicted_category"]
+
+                if sim_res_cat:
+                    if sim_res_cat == pred_cat:
+                        st.info(f"Simulated outcome remains at **{sim_res_cat} Premium** (New BMI: {sim_new_bmi}).")
                     else:
-                        st.success(f"🎉 Lifestyle optimization drops premium from **{pred_cat}** to **{sim_cat}** (Est. Savings: 25-45% annually)!")
+                        st.success(f"🎉 Lifestyle optimization shifts premium from **{pred_cat}** to **{sim_res_cat}** (Est. Savings: 25-45% annually)!")
 
                 # Downloadable Report
                 quote_json = json.dumps(
@@ -662,29 +673,41 @@ def main():
                             # Build batch payload
                             records = input_df.to_dict(orient="records")
                             batch_users = [UserInput(**r) for r in records]
+                            batch_results = None
 
-                            features_list = [
-                                {
-                                    "bmi": u.bmi,
-                                    "age_group": u.age_group,
-                                    "lifestyle_risk": u.lifestyle_risk,
-                                    "city_tier": u.city_tier,
-                                    "income_lpa": u.income_lpa,
-                                    "occupation": u.occupation,
-                                }
-                                for u in batch_users
-                            ]
+                            if api_status["online"]:
+                                try:
+                                    # Forward to decoupled REST batch endpoint
+                                    b_payload = {"applicants": [u.model_dump() for u in batch_users]}
+                                    b_resp = requests.post(f"{api_url_input}/predict/batch", json=b_payload, timeout=10.0)
+                                    if b_resp.status_code == 200:
+                                        batch_results = b_resp.json().get("predictions", [])
+                                except Exception:
+                                    batch_results = None
 
-                            batch_results = predict_batch(features_list)
+                            if batch_results is None and LOCAL_ENGINE_AVAILABLE:
+                                features_list = [
+                                    {
+                                        "bmi": u.bmi,
+                                        "age_group": u.age_group,
+                                        "lifestyle_risk": u.lifestyle_risk,
+                                        "city_tier": u.city_tier,
+                                        "income_lpa": u.income_lpa,
+                                        "occupation": u.occupation,
+                                    }
+                                    for u in batch_users
+                                ]
+                                batch_results = predict_batch(features_list)
 
-                            # Enrich DataFrame
-                            input_df["predicted_category"] = [b["predicted_category"] for b in batch_results]
-                            input_df["confidence"] = [b["confidence"] for b in batch_results]
-                            input_df["health_score"] = [b["health_score"] for b in batch_results]
-                            input_df["bmi_computed"] = [u.bmi for u in batch_users]
-                            input_df["lifestyle_risk"] = [u.lifestyle_risk for u in batch_users]
+                            if batch_results:
+                                # Enrich DataFrame
+                                input_df["predicted_category"] = [b["predicted_category"] for b in batch_results]
+                                input_df["confidence"] = [b["confidence"] for b in batch_results]
+                                input_df["health_score"] = [b.get("health_score", 80) for b in batch_results]
+                                input_df["bmi_computed"] = [u.bmi for u in batch_users]
+                                input_df["lifestyle_risk"] = [u.lifestyle_risk for u in batch_users]
 
-                            st.success(f"Successfully processed {len(input_df)} applicants!")
+                                st.success(f"Successfully processed {len(input_df)} applicants!")
 
                             # Metrics and Distribution
                             b_counts = input_df["predicted_category"].value_counts().reset_index()

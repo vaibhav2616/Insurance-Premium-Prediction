@@ -27,6 +27,53 @@ FEATURE_ORDER = [
     "occupation",
 ]
 
+# Canonical category sets for defensive pre-inference validation
+VALID_AGE_GROUPS = {"young", "adult", "middle_aged", "senior"}
+VALID_LIFESTYLE_RISKS = {"low", "medium", "high"}
+VALID_OCCUPATIONS = {
+    "business_owner",
+    "freelancer",
+    "government_job",
+    "private_job",
+    "retired",
+    "student",
+    "unemployed",
+}
+VALID_CITY_TIERS = {1, 2, 3}
+
+
+def sanitize_feature_dict(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Guarantees features conform to the trained OneHotEncoder categories, preventing runtime ValueErrors."""
+    sanitized = dict(record)
+
+    ag = str(sanitized.get("age_group", "adult")).lower().strip().replace(" ", "_").replace("-", "_")
+    sanitized["age_group"] = ag if ag in VALID_AGE_GROUPS else "adult"
+
+    lr = str(sanitized.get("lifestyle_risk", "low")).lower().strip()
+    sanitized["lifestyle_risk"] = lr if lr in VALID_LIFESTYLE_RISKS else "low"
+
+    occ = str(sanitized.get("occupation", "private_job")).lower().strip().replace(" ", "_").replace("-", "_")
+    sanitized["occupation"] = occ if occ in VALID_OCCUPATIONS else "private_job"
+
+    try:
+        tier = int(sanitized.get("city_tier", 1))
+        sanitized["city_tier"] = tier if tier in VALID_CITY_TIERS else 1
+    except (ValueError, TypeError):
+        sanitized["city_tier"] = 1
+
+    try:
+        sanitized["bmi"] = float(sanitized.get("bmi", 22.0))
+    except (ValueError, TypeError):
+        sanitized["bmi"] = 22.0
+
+    try:
+        sanitized["income_lpa"] = float(sanitized.get("income_lpa", 10.0))
+    except (ValueError, TypeError):
+        sanitized["income_lpa"] = 10.0
+
+    return {key: sanitized[key] for key in FEATURE_ORDER}
+
+
 
 class ModelManager:
     """Encapsulates ML model loading, warm-up, and inference lifecycle."""
@@ -169,8 +216,8 @@ def predict_output(user_input: Dict[str, Any]) -> Dict[str, Any]:
         Standardized dictionary with predicted_category, confidence,
         class_probabilities, and explainability breakdown.
     """
-    # Ensure DataFrame columns strictly match model ColumnTransformer expectations
-    ordered_input = {key: user_input[key] for key in FEATURE_ORDER}
+    # Ensure DataFrame columns strictly match model ColumnTransformer expectations with defensive validation
+    ordered_input = sanitize_feature_dict(user_input)
     df = pd.DataFrame([ordered_input])
 
     predicted_class = str(_model_manager.model.predict(df)[0])
@@ -182,7 +229,7 @@ def predict_output(user_input: Dict[str, Any]) -> Dict[str, Any]:
         for label, prob in zip(_model_manager.class_labels, raw_probabilities)
     }
 
-    explanation = generate_risk_explanation(user_input, predicted_class)
+    explanation = generate_risk_explanation(ordered_input, predicted_class)
 
     return {
         # Standardized schema key
@@ -210,16 +257,16 @@ def predict_batch(user_inputs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     if not user_inputs:
         return []
 
-    # Vectorized DataFrame construction for batch efficiency
-    records = [{key: item[key] for key in FEATURE_ORDER} for item in user_inputs]
-    df = pd.DataFrame(records)
+    # Vectorized DataFrame construction for batch efficiency with defensive sanitization
+    sanitized_records = [sanitize_feature_dict(item) for item in user_inputs]
+    df = pd.DataFrame(sanitized_records)
 
     predicted_classes = _model_manager.model.predict(df)
     probabilities_matrix = _model_manager.model.predict_proba(df)
 
     results: List[Dict[str, Any]] = []
     for i, (pred, probas, item) in enumerate(
-        zip(predicted_classes, probabilities_matrix, user_inputs)
+        zip(predicted_classes, probabilities_matrix, sanitized_records)
     ):
         pred_str = str(pred)
         conf = float(np.max(probas))

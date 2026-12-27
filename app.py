@@ -178,7 +178,7 @@ def home(request: Request):
     accept = request.headers.get("accept", "")
     index_file = STATIC_DIR / "index.html"
     if "text/html" in accept and index_file.exists():
-        return FileResponse(index_file)
+        return FileResponse(index_file, media_type="text/html")
 
     return {
         "service": "AegisGuard Insurance Premium Underwriting Intelligence API",
@@ -196,7 +196,7 @@ def serve_ui():
     """Serves the standalone animated Single Page Application."""
     index_file = STATIC_DIR / "index.html"
     if index_file.exists():
-        return FileResponse(index_file)
+        return FileResponse(index_file, media_type="text/html")
     return HTMLResponse("<h3>Web UI not found. Please access /docs for API documentation.</h3>")
 
 

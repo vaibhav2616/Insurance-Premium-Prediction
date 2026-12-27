@@ -4,7 +4,7 @@ Validates physiological and demographic attributes, normalizes city data,
 and derives underwriting features (BMI, Lifestyle Risk, Age Group, City Tier).
 """
 
-from typing import Literal, Annotated, List
+from typing import Literal, Annotated, List, Any
 from pydantic import BaseModel, Field, computed_field, field_validator
 from config.city_tier import get_city_tier, resolve_city_name
 
@@ -98,6 +98,41 @@ class UserInput(BaseModel):
         if not cleaned:
             raise ValueError("City name cannot be empty or whitespace only.")
         return resolve_city_name(cleaned)
+
+    @field_validator("occupation", mode="before")
+    @classmethod
+    def validate_and_normalize_occupation(cls, v: Any) -> str:
+        """Sanitize and canonicalize occupation strings, handling casing, spaces, and aliases."""
+        if not isinstance(v, str):
+            return "private_job"
+        s = v.strip().lower().replace(" ", "_").replace("-", "_")
+        alias_map = {
+            "salaried": "private_job",
+            "employee": "private_job",
+            "employed": "private_job",
+            "corporate": "private_job",
+            "it": "private_job",
+            "software": "private_job",
+            "private": "private_job",
+            "govt": "government_job",
+            "gov": "government_job",
+            "public_sector": "government_job",
+            "civil_services": "government_job",
+            "business": "business_owner",
+            "self_employed": "business_owner",
+            "entrepreneur": "business_owner",
+            "founder": "business_owner",
+            "independent": "freelancer",
+            "consultant": "freelancer",
+            "contractor": "freelancer",
+            "studying": "student",
+            "college": "student",
+            "pensioner": "retired",
+            "retiree": "retired",
+            "jobless": "unemployed",
+            "none": "unemployed",
+        }
+        return alias_map.get(s, s)
 
     @field_validator("height")
     @classmethod

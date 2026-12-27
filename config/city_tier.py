@@ -18,7 +18,8 @@ tier_2_cities = [
     "Agra", "Dehradun", "Mysore", "Jabalpur", "Guwahati", "Thiruvananthapuram", "Ludhiana", "Nashik",
     "Allahabad", "Udaipur", "Aurangabad", "Hubli", "Belgaum", "Salem", "Vijayawada", "Tiruchirappalli",
     "Bhavnagar", "Gwalior", "Dhanbad", "Bareilly", "Aligarh", "Gaya", "Kozhikode", "Warangal",
-    "Kolhapur", "Bilaspur", "Jalandhar", "Noida", "Guntur", "Asansol", "Siliguri"
+    "Kolhapur", "Bilaspur", "Jalandhar", "Noida", "Guntur", "Asansol", "Siliguri", "Kochi", "Gurugram",
+    "Faridabad", "Ghaziabad"
 ]
 
 # Common aliases and vernacular variations mapped to canonical representations
@@ -36,8 +37,9 @@ CITY_ALIASES: Dict[str, str] = {
     "delhi": "Delhi",
     "hyderabad": "Hyderabad",
     "pune": "Pune",
-    "gurgaon": "Noida",  # mapped to Tier 2 equivalent
-    "gurugram": "Noida",
+    "gurgaon": "Gurugram",
+    "gurugram": "Gurugram",
+    "noida": "Noida",
     "prayagraj": "Allahabad",
     "allahabad": "Allahabad",
     "varanasi": "Varanasi",

@@ -37,3 +37,4 @@ services:
           type: web
           name: aegisguard-api
           property: host
+
